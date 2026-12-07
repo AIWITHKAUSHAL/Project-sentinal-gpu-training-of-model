@@ -1,0 +1,359 @@
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+[ok] system packages
+Installing torch 2.8.0 (cu126) ...
+/home/ubuntu/Project-sentinal-gpu-training-of-model/.venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:279: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:81.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+[ok] torch 2.8.0+cu126 | CUDA 12.6 | NVIDIA L40
+[ok] python requirements (LLM + XGBoost)
+2026-12-07 17:42:58,343 | INFO | Downloading training/sft/train/part-00001.jsonl.gz
+2026-12-07 17:43:00,548 | INFO | Downloading training/sft/train/part-00002.jsonl.gz
+2026-12-07 17:43:02,677 | INFO | Downloading training/sft/train/part-00003.jsonl.gz
+2026-12-07 17:43:04,455 | INFO | Downloading training/sft/train/part-00004.jsonl.gz
+2026-12-07 17:43:06,639 | INFO | Downloading training/sft/train/part-00005.jsonl.gz
+2026-12-07 17:43:08,202 | INFO | Downloading training/sft/train/part-00006.jsonl.gz
+2026-12-07 17:43:10,640 | INFO | Downloading training/sft/train/part-00007.jsonl.gz
+2026-12-07 17:43:12,608 | INFO | Downloading training/sft/train/part-00008.jsonl.gz
+2026-12-07 17:43:14,494 | INFO | Downloading training/sft/train/part-00009.jsonl.gz
+2026-12-07 17:43:17,033 | INFO | Downloading training/sft/train/part-00010.jsonl.gz
+2026-12-07 17:43:18,970 | INFO | Downloading training/sft/train/part-00011.jsonl.gz
+2026-12-07 17:43:21,417 | INFO | Downloading training/sft/train/part-00012.jsonl.gz
+2026-12-07 17:43:23,870 | INFO | Downloading training/sft/train/part-00013.jsonl.gz
+2026-12-07 17:43:25,889 | INFO | Downloading training/sft/train/part-00014.jsonl.gz
+2026-12-07 17:43:27,777 | INFO | Downloading training/sft/train/part-00015.jsonl.gz
+2026-12-07 17:43:30,694 | INFO | Loaded train: 72050 rows, 438 fraud (0.61%)
+2026-12-07 17:43:31,366 | INFO | Downloading training/sft/validation/part-00001.jsonl.gz
+2026-12-07 17:43:33,859 | INFO | Downloading training/sft/validation/part-00002.jsonl.gz
+2026-12-07 17:43:36,209 | INFO | Downloading training/sft/validation/part-00003.jsonl.gz
+2026-12-07 17:43:38,504 | INFO | Loaded validation: 14061 rows, 89 fraud (0.63%)
+2026-12-07 17:43:39,049 | INFO | Downloading training/sft/holdout/part-00001.jsonl.gz
+2026-12-07 17:43:41,303 | INFO | Downloading training/sft/holdout/part-00002.jsonl.gz
+2026-12-07 17:43:43,580 | INFO | Downloading training/sft/holdout/part-00003.jsonl.gz
+2026-12-07 17:43:45,936 | INFO | Loaded holdout: 13889 rows, 73 fraud (0.53%)
+[ok] data: 21 files in data/sft
+Fetching 10 files: 100%|██████████| 10/10 [00:02<00:00,  3.71it/s]
+cached Qwen/Qwen2.5-0.5B-Instruct
+Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 37.37it/s]
+cached trl-internal-testing/tiny-Qwen2ForCausalLM-2.5
+[ok] model weights cached
+
+VM ready.  Next: bash hyperstack/check.sh   then   bash hyperstack/train.sh
+
+=================== [17:43:49] 2/6 health check
+SENTINEL VM check  (persistent-sagan, 2026-12-07 17:43:49)
+[system]
+  ✔ GPU: NVIDIA L40, 0 MiB, 49140 MiB, 0 %
+  ✔ disk free: 74 GB
+  ✔ tmux installed
+[python]
+  ✔ torch + CUDA: 2.8.0+cu126 NVIDIA L40
+  ✔ transformers 4.57.6 | peft 0.17.1 | bnb 0.50.2 | xgboost 3.4.1
+[data + models]
+  ✔ .env has Supabase settings
+  ✔ data/sft/train: 15 files
+  ✔ data/sft/validation: 3 files
+  ✔ data/sft/holdout: 3 files
+  ✔ Qwen/Qwen2.5-0.5B-Instruct cached locally
+[runs + services]
+  • no training running
+  • no finished run yet (bash hyperstack/train.sh)
+  • LoRA API not running (bash hyperstack/serve.sh lora 8000)
+  • XGBoost API not running (bash hyperstack/xgb.sh serve)
+  • QLoRA API not running (bash hyperstack/serve.sh qlora 8002)
+
+ALL GOOD (10 checks passed)
+
+=================== [17:44:01] 3/6 train LoRA on the GPU
+2026-12-07 17:44:03,550 | INFO | sentinel.train | Run 20261207-174403-lora-hyperstack | device=NVIDIA L40 | method=lora | base=Qwen/Qwen2.5-0.5B-Instruct
+2026-12-07 17:44:04,569 | INFO | sentinel.data | Loaded train: 72050 rows, 438 fraud (0.61%)
+2026-12-07 17:44:04,610 | INFO | sentinel.train | Training rows: 4818 (438 fraud)
+2026-12-07 17:44:04,767 | INFO | sentinel.data | Loaded validation: 14061 rows, 89 fraud (0.63%)
+Some weights of Qwen2ForSequenceClassification were not initialized from the model checkpoint at Qwen/Qwen2.5-0.5B-Instruct and are newly initialized: ['score.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+trainable params: 8,806,272 || all params: 502,847,104 || trainable%: 1.7513
+  0%|          | 0/604 [00:00<?, ?it/s]`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+ 42%|████▏     | 254/604 [02:02<02:43,  2.14it/s]^[[B
+
+=================== [17:44:01] 3/6 train LoRA on the GPU
+2026-12-07 17:44:03,550 | INFO | sentinel.train | Run 20261207-174403-lora-hyperstack | device=NVIDIA L40 | method=lora | base=Qwen/Qwen2.5-0.5B-Instruct
+2026-12-07 17:44:04,569 | INFO | sentinel.data | Loaded train: 72050 rows, 438 fraud (0.61%)
+2026-12-07 17:44:04,610 | INFO | sentinel.train | Training rows: 4818 (438 fraud)
+2026-12-07 17:44:04,767 | INFO | sentinel.data | Loaded validation: 14061 rows, 89 fraud (0.63%)
+Some weights of Qwen2ForSequenceClassification were not initialized from the model checkpoint at Qwen/Qwen2.5-0.5B-Instruct and are newly initialized: ['score.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+trainable params: 8,806,272 || all params: 502,847,104 || trainable%: 1.7513
+  0%|          | 0/604 [00:00<?, ?it/s]`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+100%|██████████| 604/604 [04:50<00:00,  2.08it/s]
+2026-12-07 17:49:01,505 | INFO | sentinel.train | Training done in 290.5s, loss=0.3245, peak GPU memory 2.4 GiB
+2026-12-07 17:49:14,870 | INFO | sentinel.model | Scoring 1408/14061 rows (114 rows/s)
+2026-12-07 17:49:25,997 | INFO | sentinel.model | Scoring 2816/14061 rows (120 rows/s)
+2026-12-07 17:49:35,761 | INFO | sentinel.model | Scoring 4224/14061 rows (127 rows/s)
+2026-12-07 17:49:44,564 | INFO | sentinel.model | Scoring 5632/14061 rows (134 rows/s)
+2026-12-07 17:49:52,678 | INFO | sentinel.model | Scoring 7040/14061 rows (140 rows/s)
+2026-12-07 17:50:00,070 | INFO | sentinel.model | Scoring 8448/14061 rows (147 rows/s)
+2026-12-07 17:50:06,910 | INFO | sentinel.model | Scoring 9856/14061 rows (153 rows/s)
+2026-12-07 17:50:13,227 | INFO | sentinel.model | Scoring 11264/14061 rows (159 rows/s)
+2026-12-07 17:50:18,887 | INFO | sentinel.model | Scoring 12672/14061 rows (166 rows/s)
+2026-12-07 17:50:23,487 | INFO | sentinel.model | Scoring 14061/14061 rows (174 rows/s)
+2026-12-07 17:50:23,618 | INFO | sentinel.train | Validation: {"rows": 14061, "fraud_rows": 89, "pr_auc": 0.2561581903943721, "roc_auc": 0.9874242867757989, "ece": 0.00070705229768229, "at_review": {"threshold": 0.0765662930553448, "flagged": 363, "precision": 0.209366391184573, "recall": 0.8539325842696629, "false_positive_rate": 0.020541082164328657}, "at_block": {"threshold": 0.3156469463927023, "flagged": 42, "precision": 0.3333333333333333, "recall": 0.15730337078651685, "false_positive_rate": 0.002004008016032064}}
+2026-12-07 17:50:23,775 | INFO | sentinel.data | Loaded holdout: 13889 rows, 73 fraud (0.53%)
+2026-12-07 17:50:35,802 | INFO | sentinel.model | Scoring 1376/13889 rows (115 rows/s)
+2026-12-07 17:50:46,424 | INFO | sentinel.model | Scoring 2752/13889 rows (122 rows/s)
+2026-12-07 17:50:55,724 | INFO | sentinel.model | Scoring 4128/13889 rows (129 rows/s)
+2026-12-07 17:51:04,133 | INFO | sentinel.model | Scoring 5504/13889 rows (136 rows/s)
+2026-12-07 17:51:11,906 | INFO | sentinel.model | Scoring 6880/13889 rows (143 rows/s)
+2026-12-07 17:51:19,028 | INFO | sentinel.model | Scoring 8256/13889 rows (149 rows/s)
+2026-12-07 17:51:25,610 | INFO | sentinel.model | Scoring 9632/13889 rows (156 rows/s)
+2026-12-07 17:51:31,648 | INFO | sentinel.model | Scoring 11008/13889 rows (162 rows/s)
+2026-12-07 17:51:37,087 | INFO | sentinel.model | Scoring 12384/13889 rows (169 rows/s)
+2026-12-07 17:51:41,644 | INFO | sentinel.model | Scoring 13760/13889 rows (177 rows/s)
+2026-12-07 17:51:42,036 | INFO | sentinel.model | Scoring 13889/13889 rows (178 rows/s)
+2026-12-07 17:51:42,104 | INFO | sentinel.train | Holdout: {"rows": 13889, "fraud_rows": 73, "pr_auc": 0.20796429421613946, "roc_auc": 0.986509090115887, "ece": 0.0013845000288941972, "at_review": {"threshold": 0.0765662930553448, "flagged": 356, "precision": 0.17696629213483145, "recall": 0.863013698630137, "false_positive_rate": 0.02120729588882455}, "at_block": {"threshold": 0.3156469463927023, "flagged": 29, "precision": 0.27586206896551724, "recall": 0.1095890410958904, "false_positive_rate": 0.001519976838448176}}
+2026-12-07 17:51:42,104 | INFO | sentinel.train | Artifacts in output/20261207-174403-lora-hyperstack
+{'loss': 5.6311, 'grad_norm': 31.167768478393555, 'learning_rate': 5.8064516129032266e-05, 'epoch': 0.03}
+{'loss': 0.5963, 'grad_norm': 54.39106750488281, 'learning_rate': 0.00012258064516129034, 'epoch': 0.07}
+{'loss': 1.0361, 'grad_norm': 7.827273368835449, 'learning_rate': 0.0001870967741935484, 'epoch': 0.1}
+{'loss': 0.4933, 'grad_norm': 67.92794799804688, 'learning_rate': 0.0001999038230828027, 'epoch': 0.13}
+{'loss': 0.9118, 'grad_norm': 9.536901473999023, 'learning_rate': 0.0001995134214004948, 'epoch': 0.17}
+{'loss': 0.7018, 'grad_norm': 27.74456024169922, 'learning_rate': 0.00019882395624983522, 'epoch': 0.2}
+{'loss': 0.3274, 'grad_norm': 26.71497917175293, 'learning_rate': 0.00019783749965122444, 'epoch': 0.23}
+{'loss': 0.453, 'grad_norm': 15.5331449508667, 'learning_rate': 0.0001965570161608762, 'epoch': 0.26}
+{'loss': 0.3788, 'grad_norm': 62.44535446166992, 'learning_rate': 0.00019498635396156217, 'epoch': 0.3}
+{'loss': 0.3129, 'grad_norm': 5.6566162109375, 'learning_rate': 0.0001931302332978316, 'epoch': 0.33}
+{'loss': 0.4468, 'grad_norm': 10.310029029846191, 'learning_rate': 0.00019099423229046014, 'epoch': 0.36}
+{'loss': 0.3009, 'grad_norm': 1.189119815826416, 'learning_rate': 0.00018858477017276, 'epoch': 0.4}
+{'loss': 0.364, 'grad_norm': 4.503244400024414, 'learning_rate': 0.00018590908799913017, 'epoch': 0.43}
+{'loss': 0.247, 'grad_norm': 13.487738609313965, 'learning_rate': 0.00018297522688382218, 'epoch': 0.46}
+{'loss': 0.3282, 'grad_norm': 3.2149858474731445, 'learning_rate': 0.00017979200383532053, 'epoch': 0.5}
+{'loss': 0.2599, 'grad_norm': 4.7081804275512695, 'learning_rate': 0.00017636898525896056, 'epoch': 0.53}
+{'loss': 0.2848, 'grad_norm': 8.449280738830566, 'learning_rate': 0.00017271645820741583, 'epoch': 0.56}
+{'loss': 0.2863, 'grad_norm': 4.667440414428711, 'learning_rate': 0.00016884539946545487, 'epoch': 0.6}
+{'loss': 0.211, 'grad_norm': 5.21389627456665, 'learning_rate': 0.0001647674425618747, 'epoch': 0.63}
+{'loss': 0.2503, 'grad_norm': 5.725513935089111, 'learning_rate': 0.00016049484280775012, 'epoch': 0.66}
+{'loss': 0.1984, 'grad_norm': 2.3362951278686523, 'learning_rate': 0.00015604044046606637, 'epoch': 0.7}
+{'loss': 0.2004, 'grad_norm': 10.060088157653809, 'learning_rate': 0.00015141762216342106, 'epoch': 0.73}
+{'loss': 0.3326, 'grad_norm': 4.365375995635986, 'learning_rate': 0.00014664028065976246, 'epoch': 0.76}
+{'loss': 0.1239, 'grad_norm': 1.7590489387512207, 'learning_rate': 0.00014172277309706677, 'epoch': 0.79}
+{'loss': 0.1929, 'grad_norm': 1.7920852899551392, 'learning_rate': 0.00013667987785242775, 'epoch': 0.83}
+{'loss': 0.2493, 'grad_norm': 5.176501750946045, 'learning_rate': 0.00013152675012522629, 'epoch': 0.86}
+{'loss': 0.1936, 'grad_norm': 1.3942983150482178, 'learning_rate': 0.0001262788763918518, 'epoch': 0.89}
+{'loss': 0.1289, 'grad_norm': 0.9717508554458618, 'learning_rate': 0.0001209520278648512, 'epoch': 0.93}
+{'loss': 0.2329, 'grad_norm': 16.083406448364258, 'learning_rate': 0.00011556221309637203, 'epoch': 0.96}
+{'loss': 0.2072, 'grad_norm': 12.90820026397705, 'learning_rate': 0.00011012562986833908, 'epoch': 0.99}
+{'loss': 0.1092, 'grad_norm': 0.6904667615890503, 'learning_rate': 0.00010465861651394673, 'epoch': 1.03}
+{'loss': 0.1536, 'grad_norm': 5.229308128356934, 'learning_rate': 9.917760281675866e-05, 'epoch': 1.06}
+{'loss': 0.106, 'grad_norm': 1.617539644241333, 'learning_rate': 9.369906063497546e-05, 'epoch': 1.09}
+{'loss': 0.1481, 'grad_norm': 10.056992530822754, 'learning_rate': 8.823945439925724e-05, 'epoch': 1.13}
+{'loss': 0.1804, 'grad_norm': 8.331122398376465, 'learning_rate': 8.281519163286772e-05, 'epoch': 1.16}
+{'loss': 0.1064, 'grad_norm': 8.131878852844238, 'learning_rate': 7.74425736428401e-05, 'epoch': 1.19}
+{'loss': 0.1529, 'grad_norm': 1.8046603202819824, 'learning_rate': 7.213774653034957e-05, 'epoch': 1.23}
+{'loss': 0.0596, 'grad_norm': 1.0530680418014526, 'learning_rate': 6.691665266751985e-05, 'epoch': 1.26}
+{'loss': 0.1783, 'grad_norm': 9.359180450439453, 'learning_rate': 6.179498278648766e-05, 'epoch': 1.29}
+{'loss': 0.1494, 'grad_norm': 5.66409969329834, 'learning_rate': 5.6788128824710474e-05, 'epoch': 1.32}
+{'loss': 0.1789, 'grad_norm': 1.388615608215332, 'learning_rate': 5.191113766822905e-05, 'epoch': 1.36}
+{'loss': 0.1308, 'grad_norm': 1.4159107208251953, 'learning_rate': 4.7178665931898466e-05, 'epoch': 1.39}
+{'loss': 0.1282, 'grad_norm': 7.235240459442139, 'learning_rate': 4.260493591248458e-05, 'epoch': 1.42}
+{'loss': 0.1449, 'grad_norm': 0.5543122291564941, 'learning_rate': 3.820369284699823e-05, 'epoch': 1.46}
+{'loss': 0.1012, 'grad_norm': 0.9899874925613403, 'learning_rate': 3.3988163604716926e-05, 'epoch': 1.49}
+{'loss': 0.0955, 'grad_norm': 0.5922289490699768, 'learning_rate': 2.997101693703518e-05, 'epoch': 1.52}
+{'loss': 0.1625, 'grad_norm': 7.574669361114502, 'learning_rate': 2.616432540460255e-05, 'epoch': 1.56}
+{'loss': 0.086, 'grad_norm': 0.5913473963737488, 'learning_rate': 2.2579529096169138e-05, 'epoch': 1.59}
+{'loss': 0.2404, 'grad_norm': 0.740605354309082, 'learning_rate': 1.9227401248171127e-05, 'epoch': 1.62}
+{'loss': 0.0494, 'grad_norm': 2.8257691860198975, 'learning_rate': 1.6118015868380388e-05, 'epoch': 1.66}
+{'loss': 0.0928, 'grad_norm': 1.3611671924591064, 'learning_rate': 1.3260717460915296e-05, 'epoch': 1.69}
+{'loss': 0.1144, 'grad_norm': 0.2634657025337219, 'learning_rate': 1.0664092943598935e-05, 'epoch': 1.72}
+{'loss': 0.1109, 'grad_norm': 7.030672073364258, 'learning_rate': 8.335945842058523e-06, 'epoch': 1.75}
+{'loss': 0.1199, 'grad_norm': 4.429739952087402, 'learning_rate': 6.283272838120746e-06, 'epoch': 1.79}
+{'loss': 0.1232, 'grad_norm': 7.570798397064209, 'learning_rate': 4.512242742980155e-06, 'epoch': 1.82}
+{'loss': 0.0427, 'grad_norm': 0.8752966523170471, 'learning_rate': 3.028177958332512e-06, 'epoch': 1.85}
+{'loss': 0.1843, 'grad_norm': 10.027239799499512, 'learning_rate': 1.8355384811863275e-06, 'epoch': 1.89}
+{'loss': 0.0801, 'grad_norm': 2.265000581741333, 'learning_rate': 9.379085004229571e-07, 'epoch': 1.92}
+{'loss': 0.0851, 'grad_norm': 1.5301461219787598, 'learning_rate': 3.379856253855951e-07, 'epoch': 1.95}
+{'loss': 0.0928, 'grad_norm': 1.0066430568695068, 'learning_rate': 3.757277886824451e-08, 'epoch': 1.99}
+{'train_runtime': 290.1779, 'train_samples_per_second': 33.207, 'train_steps_per_second': 2.081, 'train_loss': 0.3245398531365671, 'epoch': 2.0}
+output/20261207-174403-lora-hyperstack
+
+=================== [17:51:44] 4/6 train QLoRA on the GPU
+2026-12-07 17:51:46,716 | INFO | sentinel.train | Run 20261207-175146-qlora-hyperstack | device=NVIDIA L40 | method=qlora | base=Qwen/Qwen2.5-0.5B-Instruct
+2026-12-07 17:51:47,730 | INFO | sentinel.data | Loaded train: 72050 rows, 438 fraud (0.61%)
+2026-12-07 17:51:47,771 | INFO | sentinel.train | Training rows: 4818 (438 fraud)
+2026-12-07 17:51:47,925 | INFO | sentinel.data | Loaded validation: 14061 rows, 89 fraud (0.63%)
+Some weights of Qwen2ForSequenceClassification were not initialized from the model checkpoint at Qwen/Qwen2.5-0.5B-Instruct and are newly initialized: ['score.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+trainable params: 8,806,272 || all params: 502,847,104 || trainable%: 1.7513
+  0%|          | 0/604 [00:00<?, ?it/s]`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+ 11%|█         | 65/604 [00:46<06:26,  1.39it/s]
+trainable params: 8,806,272 || all params: 502,847,104 || trainable%: 1.7513
+  0%|          | 0/604 [00:00<?, ?it/s]`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+100%|██████████| 604/604 [07:03<00:00,  1.43it/s]
+2026-12-07 17:58:57,557 | INFO | sentinel.train | Training done in 423.5s, loss=0.3292, peak GPU memory 2.6 GiB
+2026-12-07 17:59:17,531 | INFO | sentinel.model | Scoring 1408/14061 rows (74 rows/s)
+2026-12-07 17:59:34,496 | INFO | sentinel.model | Scoring 2816/14061 rows (78 rows/s)
+2026-12-07 17:59:49,314 | INFO | sentinel.model | Scoring 4224/14061 rows (83 rows/s)
+2026-12-07 18:00:02,698 | INFO | sentinel.model | Scoring 5632/14061 rows (88 rows/s)
+2026-12-07 18:00:15,042 | INFO | sentinel.model | Scoring 7040/14061 rows (92 rows/s)
+2026-12-07 18:00:26,324 | INFO | sentinel.model | Scoring 8448/14061 rows (96 rows/s)
+2026-12-07 18:00:36,720 | INFO | sentinel.model | Scoring 9856/14061 rows (100 rows/s)
+2026-12-07 18:00:46,240 | INFO | sentinel.model | Scoring 11264/14061 rows (104 rows/s)
+2026-12-07 18:00:54,783 | INFO | sentinel.model | Scoring 12672/14061 rows (109 rows/s)
+2026-12-07 18:01:01,815 | INFO | sentinel.model | Scoring 14061/14061 rows (114 rows/s)
+2026-12-07 18:01:01,954 | INFO | sentinel.train | Validation: {"rows": 14061, "fraud_rows": 89, "pr_auc": 0.24818445683897386, "roc_auc": 0.9861154894057778, "ece": 0.0010524471597469806, "at_review": {"threshold": 0.06871106636232845, "flagged": 349, "precision": 0.2177650429799427, "recall": 0.8539325842696629, "false_positive_rate": 0.019539078156312624}, "at_block": {"threshold": 0.3541346124928566, "flagged": 5, "precision": 0.6, "recall": 0.033707865168539325, "false_positive_rate": 0.000143143429716576}}
+2026-12-07 18:01:02,126 | INFO | sentinel.data | Loaded holdout: 13889 rows, 73 fraud (0.53%)
+2026-12-07 18:01:20,634 | INFO | sentinel.model | Scoring 1376/13889 rows (74 rows/s)
+2026-12-07 18:01:36,823 | INFO | sentinel.model | Scoring 2752/13889 rows (79 rows/s)
+2026-12-07 18:01:50,967 | INFO | sentinel.model | Scoring 4128/13889 rows (85 rows/s)
+2026-12-07 18:02:03,805 | INFO | sentinel.model | Scoring 5504/13889 rows (89 rows/s)
+2026-12-07 18:02:15,599 | INFO | sentinel.model | Scoring 6880/13889 rows (94 rows/s)
+2026-12-07 18:02:26,425 | INFO | sentinel.model | Scoring 8256/13889 rows (98 rows/s)
+2026-12-07 18:02:36,417 | INFO | sentinel.model | Scoring 9632/13889 rows (102 rows/s)
+2026-12-07 18:02:45,571 | INFO | sentinel.model | Scoring 11008/13889 rows (106 rows/s)
+2026-12-07 18:02:53,827 | INFO | sentinel.model | Scoring 12384/13889 rows (111 rows/s)
+2026-12-07 18:03:00,840 | INFO | sentinel.model | Scoring 13760/13889 rows (116 rows/s)
+2026-12-07 18:03:01,460 | INFO | sentinel.model | Scoring 13889/13889 rows (116 rows/s)
+2026-12-07 18:03:01,530 | INFO | sentinel.train | Holdout: {"rows": 13889, "fraud_rows": 73, "pr_auc": 0.2187656933121776, "roc_auc": 0.9872239650673033, "ece": 0.0009983682928375408, "at_review": {"threshold": 0.06871106636232845, "flagged": 342, "precision": 0.1783625730994152, "recall": 0.8356164383561644, "false_positive_rate": 0.020338737695425595}, "at_block": {"threshold": 0.3541346124928566, "flagged": 6, "precision": 0.0, "recall": 0.0, "false_positive_rate": 0.00043427909669947886}}
+2026-12-07 18:03:01,530 | INFO | sentinel.train | Artifacts in output/20261207-175146-qlora-hyperstack
+{'loss': 6.4242, 'grad_norm': 28.031190872192383, 'learning_rate': 5.8064516129032266e-05, 'epoch': 0.03}
+{'loss': 0.4924, 'grad_norm': 48.405487060546875, 'learning_rate': 0.00012258064516129034, 'epoch': 0.07}
+{'loss': 0.8106, 'grad_norm': 74.92616271972656, 'learning_rate': 0.0001870967741935484, 'epoch': 0.1}
+{'loss': 0.5097, 'grad_norm': 26.987009048461914, 'learning_rate': 0.0001999038230828027, 'epoch': 0.13}
+{'loss': 0.457, 'grad_norm': 5.849610805511475, 'learning_rate': 0.0001995134214004948, 'epoch': 0.17}
+{'loss': 0.391, 'grad_norm': 19.68667221069336, 'learning_rate': 0.00019882395624983522, 'epoch': 0.2}
+{'loss': 0.3252, 'grad_norm': 19.86629867553711, 'learning_rate': 0.00019783749965122444, 'epoch': 0.23}
+{'loss': 0.3007, 'grad_norm': 29.401260375976562, 'learning_rate': 0.0001965570161608762, 'epoch': 0.26}
+{'loss': 0.3654, 'grad_norm': 6.756718635559082, 'learning_rate': 0.00019498635396156217, 'epoch': 0.3}
+{'loss': 0.3881, 'grad_norm': 9.7142333984375, 'learning_rate': 0.0001931302332978316, 'epoch': 0.33}
+{'loss': 0.2451, 'grad_norm': 6.104916572570801, 'learning_rate': 0.00019099423229046014, 'epoch': 0.36}
+{'loss': 0.3933, 'grad_norm': 0.9307041764259338, 'learning_rate': 0.00018858477017276, 'epoch': 0.4}
+{'loss': 0.2549, 'grad_norm': 5.197219371795654, 'learning_rate': 0.00018590908799913017, 'epoch': 0.43}
+{'loss': 0.2742, 'grad_norm': 3.3636081218719482, 'learning_rate': 0.00018297522688382218, 'epoch': 0.46}
+{'loss': 0.3348, 'grad_norm': 4.478848457336426, 'learning_rate': 0.00017979200383532053, 'epoch': 0.5}
+{'loss': 0.3063, 'grad_norm': 5.81904935836792, 'learning_rate': 0.00017636898525896056, 'epoch': 0.53}
+{'loss': 0.3157, 'grad_norm': 13.987850189208984, 'learning_rate': 0.00017271645820741583, 'epoch': 0.56}
+{'loss': 0.2843, 'grad_norm': 8.582106590270996, 'learning_rate': 0.00016884539946545487, 'epoch': 0.6}
+{'loss': 0.2702, 'grad_norm': 6.8940043449401855, 'learning_rate': 0.0001647674425618747, 'epoch': 0.63}
+{'loss': 0.2917, 'grad_norm': 22.526596069335938, 'learning_rate': 0.00016049484280775012, 'epoch': 0.66}
+{'loss': 0.2118, 'grad_norm': 4.31751012802124, 'learning_rate': 0.00015604044046606637, 'epoch': 0.7}
+{'loss': 0.1759, 'grad_norm': 7.889233589172363, 'learning_rate': 0.00015141762216342106, 'epoch': 0.73}
+{'loss': 0.3571, 'grad_norm': 5.460848808288574, 'learning_rate': 0.00014664028065976246, 'epoch': 0.76}
+{'loss': 0.1875, 'grad_norm': 12.929654121398926, 'learning_rate': 0.00014172277309706677, 'epoch': 0.79}
+{'loss': 0.1797, 'grad_norm': 1.9137585163116455, 'learning_rate': 0.00013667987785242775, 'epoch': 0.83}
+{'loss': 0.2634, 'grad_norm': 11.88424015045166, 'learning_rate': 0.00013152675012522629, 'epoch': 0.86}
+{'loss': 0.1906, 'grad_norm': 2.2632529735565186, 'learning_rate': 0.0001262788763918518, 'epoch': 0.89}
+{'loss': 0.179, 'grad_norm': 3.9773311614990234, 'learning_rate': 0.0001209520278648512, 'epoch': 0.93}
+{'loss': 0.3004, 'grad_norm': 2.9102673530578613, 'learning_rate': 0.00011556221309637203, 'epoch': 0.96}
+{'loss': 0.2242, 'grad_norm': 2.8160743713378906, 'learning_rate': 0.00011012562986833908, 'epoch': 0.99}
+{'loss': 0.1112, 'grad_norm': 0.884235143661499, 'learning_rate': 0.00010465861651394673, 'epoch': 1.03}
+{'loss': 0.1977, 'grad_norm': 1.954702377319336, 'learning_rate': 9.917760281675866e-05, 'epoch': 1.06}
+{'loss': 0.1847, 'grad_norm': 8.561017036437988, 'learning_rate': 9.369906063497546e-05, 'epoch': 1.09}
+{'loss': 0.1879, 'grad_norm': 11.51486873626709, 'learning_rate': 8.823945439925724e-05, 'epoch': 1.13}
+{'loss': 0.1259, 'grad_norm': 8.360869407653809, 'learning_rate': 8.281519163286772e-05, 'epoch': 1.16}
+{'loss': 0.166, 'grad_norm': 10.723933219909668, 'learning_rate': 7.74425736428401e-05, 'epoch': 1.19}
+{'loss': 0.1347, 'grad_norm': 1.8160254955291748, 'learning_rate': 7.213774653034957e-05, 'epoch': 1.23}
+{'loss': 0.1328, 'grad_norm': 11.067167282104492, 'learning_rate': 6.691665266751985e-05, 'epoch': 1.26}
+{'loss': 0.1209, 'grad_norm': 11.563591003417969, 'learning_rate': 6.179498278648766e-05, 'epoch': 1.29}
+{'loss': 0.1831, 'grad_norm': 5.0075459480285645, 'learning_rate': 5.6788128824710474e-05, 'epoch': 1.32}
+{'loss': 0.1754, 'grad_norm': 2.5926661491394043, 'learning_rate': 5.191113766822905e-05, 'epoch': 1.36}
+{'loss': 0.1155, 'grad_norm': 1.1781885623931885, 'learning_rate': 4.7178665931898466e-05, 'epoch': 1.39}
+{'loss': 0.1352, 'grad_norm': 11.046730995178223, 'learning_rate': 4.260493591248458e-05, 'epoch': 1.42}
+{'loss': 0.1701, 'grad_norm': 1.2460641860961914, 'learning_rate': 3.820369284699823e-05, 'epoch': 1.46}
+{'loss': 0.1249, 'grad_norm': 0.6494120955467224, 'learning_rate': 3.3988163604716926e-05, 'epoch': 1.49}
+{'loss': 0.1291, 'grad_norm': 0.8314220905303955, 'learning_rate': 2.997101693703518e-05, 'epoch': 1.52}
+{'loss': 0.1982, 'grad_norm': 12.21177864074707, 'learning_rate': 2.616432540460255e-05, 'epoch': 1.56}
+{'loss': 0.0936, 'grad_norm': 0.6278314590454102, 'learning_rate': 2.2579529096169138e-05, 'epoch': 1.59}
+{'loss': 0.2088, 'grad_norm': 0.2736104726791382, 'learning_rate': 1.9227401248171127e-05, 'epoch': 1.62}
+{'loss': 0.0379, 'grad_norm': 2.9209744930267334, 'learning_rate': 1.6118015868380388e-05, 'epoch': 1.66}
+{'loss': 0.1139, 'grad_norm': 1.340472936630249, 'learning_rate': 1.3260717460915296e-05, 'epoch': 1.69}
+{'loss': 0.1281, 'grad_norm': 0.684981107711792, 'learning_rate': 1.0664092943598935e-05, 'epoch': 1.72}
+{'loss': 0.1721, 'grad_norm': 7.898756504058838, 'learning_rate': 8.335945842058523e-06, 'epoch': 1.75}
+{'loss': 0.0612, 'grad_norm': 0.6163488030433655, 'learning_rate': 6.283272838120746e-06, 'epoch': 1.79}
+{'loss': 0.1627, 'grad_norm': 11.477483749389648, 'learning_rate': 4.512242742980155e-06, 'epoch': 1.82}
+{'loss': 0.0417, 'grad_norm': 1.1130644083023071, 'learning_rate': 3.028177958332512e-06, 'epoch': 1.85}
+{'loss': 0.2124, 'grad_norm': 17.471189498901367, 'learning_rate': 1.8355384811863275e-06, 'epoch': 1.89}
+{'loss': 0.0932, 'grad_norm': 1.7443472146987915, 'learning_rate': 9.379085004229571e-07, 'epoch': 1.92}
+{'loss': 0.118, 'grad_norm': 5.99532413482666, 'learning_rate': 3.379856253855951e-07, 'epoch': 1.95}
+{'loss': 0.1336, 'grad_norm': 2.0266458988189697, 'learning_rate': 3.757277886824451e-08, 'epoch': 1.99}
+{'train_runtime': 423.2377, 'train_samples_per_second': 22.767, 'train_steps_per_second': 1.427, 'train_loss': 0.32923507211816233, 'epoch': 2.0}
+output/20261207-175146-qlora-hyperstack
+
+=================== [18:03:03] 5/6 train XGBoost on the GPU
+2026-12-07 18:03:05,826 | INFO | Loaded train: 72050 rows, 438 fraud
+2026-12-07 18:03:09,577 | INFO | Loaded validation: 14061 rows, 89 fraud
+2026-12-07 18:03:10,380 | INFO | Loaded holdout: 13889 rows, 73 fraud
+/home/ubuntu/Project-sentinal-gpu-training-of-model/.venv/lib/python3.12/site-packages/xgboost/callback.py:385: UserWarning: [18:03:11] WARNING: /__w/xgboost/xgboost/src/context.cc:55: No visible GPU is found, setting device to CPU.
+  self.starting_round = model.num_boosted_rounds()
+/home/ubuntu/Project-sentinal-gpu-training-of-model/.venv/lib/python3.12/site-packages/xgboost/callback.py:385: UserWarning: [18:03:11] WARNING: /__w/xgboost/xgboost/src/context.cc:218: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+[0]	train-aucpr:0.27352	train-logloss:0.17146	validation-aucpr:0.29777	validation-logloss:0.17189
+[200]	train-aucpr:0.56846	train-logloss:0.02730	validation-aucpr:0.34280	validation-logloss:0.03301
+[400]	train-aucpr:0.88234	train-logloss:0.01836	validation-aucpr:0.31302	validation-logloss:0.02757
+[600]	train-aucpr:0.98344	train-logloss:0.01281	validation-aucpr:0.29430	validation-logloss:0.02478
+[800]	train-aucpr:0.99825	train-logloss:0.00920	validation-aucpr:0.28661	validation-logloss:0.02313
+[1000]	train-aucpr:0.99991	train-logloss:0.00688	validation-aucpr:0.27595	validation-logloss:0.02243
+[1200]	train-aucpr:0.99999	train-logloss:0.00530	validation-aucpr:0.27776	validation-logloss:0.02225
+[1400]	train-aucpr:1.00000	train-logloss:0.00419	validation-aucpr:0.27186	validation-logloss:0.02212
+[1548]	train-aucpr:1.00000	train-logloss:0.00356	validation-aucpr:0.26962	validation-logloss:0.02222
+2026-12-07 18:03:20,373 | INFO | Trained in 9.3s, best_iteration=1348
+2026-12-07 18:03:20,551 | INFO | validation: PR-AUC=0.2817 ROC-AUC=0.9874 review={'threshold': 0.056, 'flagged': 323, 'precision': 0.235, 'recall': 0.854, 'false_positive_rate': 0.018} block={'threshold': 0.625, 'flagged': 6, 'precision': 0.667, 'recall': 0.045, 'false_positive_rate': 0.0}
+2026-12-07 18:03:20,609 | INFO | holdout: PR-AUC=0.2169 ROC-AUC=0.9737 review={'threshold': 0.056, 'flagged': 324, 'precision': 0.182, 'recall': 0.808, 'false_positive_rate': 0.019} block={'threshold': 0.625, 'flagged': 4, 'precision': 0.0, 'recall': 0.0, 'false_positive_rate': 0.0}
+2026-12-07 18:03:20,659 | INFO | Artifacts in output/xgb
+
+=================== [18:03:20] 6/6 serve LoRA :8000, XGBoost :8001, QLoRA :8002
+=== LoRA :8000 ===
+Generated SENTINEL_API_KEY in .env
+Starting lora server on :8000 (loading model on GPU)....
+Serving output/20261207-174403-lora-hyperstack  ->  {"status": "ok", "run": "20261207-174403-lora-hyperstack", "auth_required": true, "device": "cuda:0", "thresholds": {"review_threshold": 0.0765662930553448, "block_threshold": 0.3156469463927023}}
+  Test page : http://185.216.21.189:8000/
+  Health    : curl http://185.216.21.189:8000/health
+  API key   : v21doqufiIHc8XCljxBFSUNWNzRScA2H   (share only with testers; header X-API-Key)
+  Auto-restarts if it crashes. Stop with: tmux kill-session -t serve
+=== QLoRA :8002 ===
+Starting qlora server on :8002 (loading model on GPU).....
+Serving output/20261207-175146-qlora-hyperstack  ->  {"status": "ok", "run": "20261207-175146-qlora-hyperstack", "auth_required": true, "device": "cuda:0", "thresholds": {"review_threshold": 0.06871106636232845, "block_threshold": 0.3541346124928566}}
+  Test page : http://185.216.21.189:8002/
+  Health    : curl http://185.216.21.189:8002/health
+  API key   : v21doqufiIHc8XCljxBFSUNWNzRScA2H   (share only with testers; header X-API-Key)
+  Auto-restarts if it crashes. Stop with: tmux kill-session -t serve-8002
+=== XGBoost :8001 ===
+Starting XGBoost server on :8001.
+Serving XGBoost (output/xgb)  ->  {"status":"ok","kind":"xgboost","run":"xgb","device":"cuda","auth_required":true}
+  Health  : curl http://185.216.21.189:8001/health
+  API key : v21doqufiIHc8XCljxBFSUNWNzRScA2H
+  Stop    : bash hyperstack/xgb.sh stop
+
+Running: LoRA :8000 QLoRA :8002 XGBoost :8001
+-------------------------------------------------------------------------------
+On your PC (PowerShell, in the repo folder) run this ONE line:
+
+  & ui\run_service.ps1 -VmIp 185.216.21.189 -Key v21doqufiIHc8XCljxBFSUNWNzRScA2H
+
+then open http://localhost:8501
+-------------------------------------------------------------------------------
+SENTINEL VM check  (persistent-sagan, 2026-12-07 18:03:43)
+[system]
+  ✔ GPU: NVIDIA L40, 2692 MiB, 49140 MiB, 0 %
+  ✔ disk free: 74 GB
+  ✔ tmux installed
+[python]
+  ✔ torch + CUDA: 2.8.0+cu126 NVIDIA L40
+  ✔ transformers 4.57.6 | peft 0.17.1 | bnb 0.50.2 | xgboost 3.4.1
+[data + models]
+  ✔ .env has Supabase settings
+  ✔ data/sft/train: 15 files
+  ✔ data/sft/validation: 3 files
+  ✔ data/sft/holdout: 3 files
+  ✔ Qwen/Qwen2.5-0.5B-Instruct cached locally
+[runs + services]
+  • no training running
+  ✔ latest finished run: output/20261207-175146-qlora-hyperstack
+      holdout PR-AUC 0.219 | ROC-AUC 0.987 | recall@REVIEW 0.84 | precision@BLOCK 0.00
+  ✔ LoRA API up on :8000 -> {"status": "ok", "run": "20261207-174403-lora-hyperstack", "auth_required": true, "device": "cuda:0", "thresho
+  ✔ XGBoost API up on :8001 -> {"status":"ok","kind":"xgboost","run":"xgb","device":"cuda","auth_required":true}
+  ✔ QLoRA API up on :8002 -> {"status": "ok", "run": "20261207-175146-qlora-hyperstack", "auth_required": true, "device": "cuda:0", "thresh
+
+ALL GOOD (14 checks passed)
+
+PIPELINE DONE. Models are served and auto-restart if they crash.
+Copy these 2 lines into .env on your PC (repo root), then run:  python scripts/ops.py up
+  (they are also in output/aws.env on this VM)
+    TF_VAR_hyperstack_host=185.216.21.189
+    TF_VAR_model_api_key=<the value in output/aws.env>
+
